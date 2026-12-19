@@ -14,7 +14,7 @@ return {
 			json = { "prettierd", "prettier", stop_after_first = true },
 			bash = { "shfmt" },
 			markdown = { "markdownlint-cli2" },
-			typst = { "prettypst" },
+			typst = { "typstyle" },
 			python = { "ruff", "black", stop_after_first = true },
 		},
 	},

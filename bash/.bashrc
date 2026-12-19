@@ -45,6 +45,10 @@ export PATH="$PATH":"$HOME/.local/scripts/"
 # Custom programs to add
 [[ -x "$(command -v fnm)" ]] && eval "$(fnm env --use-on-cd --shell bash)"
 
+
+[[ -x "$HOME/.local/bin/mise" ]] && eval "$(~/.local/bin/mise activate bash)"
+
+
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 [[ -x "$(command -v pyenv)" ]] && eval "$(pyenv init -)"

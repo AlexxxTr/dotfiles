@@ -44,8 +44,11 @@ return {
 			"ibhagwan/fzf-lua", -- optional
 		},
 		cmd = "Neogit",
+        opts = {
+            kind = "split_above_all",
+        },
 		keys = {
-			{ "<leader>gs", "<cmd>Neogit kind=split_above<cr>", desc = "Show Neogit UI" },
+			{ "<leader>gs", "<cmd>Neogit<cr>", desc = "Show Neogit UI" },
 		},
 	},
 }

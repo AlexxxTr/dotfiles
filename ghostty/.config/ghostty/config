@@ -1,14 +1,15 @@
-command = fish
+command = bash
 
 font-family = FiraCode Nerd Font Mono
 font-style = Regular
-font-size = 11
+font-size = 14
+font-feature = -calt, -liga, -dlig
 
-theme = tokyonight_night
+theme = Gruvbox Dark
 
 window-decoration = false
 
-shell-integration = fish
+shell-integration = bash
 
 cursor-style = block
 cursor-style-blink = true

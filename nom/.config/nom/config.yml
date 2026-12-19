@@ -1,0 +1,32 @@
+feeds:
+- url: https://aws.amazon.com/blogs/infrastructure-and-automation/feed/
+  name: "Infrastructure and Automation"
+  tags:
+    - aws
+    - iac
+    - automation
+- url: https://aws.amazon.com/about-aws/whats-new/recent/feed/
+  name: "What is new"
+  tags:
+    - aws
+- url: https://aws.amazon.com/security/security-bulletins/feed
+  name: "Security bulletins"
+  tags:
+    - aws
+    - security
+- url: https://docs.aws.amazon.com/lambda/latest/dg/lambda-updates.rss
+  name: "Lambda docs"
+  tags:
+    - aws
+    - lambda
+    - docs
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/aws-iam-release-notes.rss
+  name: "IAM release notes"
+  tags:
+    - aws
+    - iam
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-cloudformation-release-notes.rss
+  name: "CloudFormation releaes notes"
+  tags:
+    - aws
+    - cloudformation
