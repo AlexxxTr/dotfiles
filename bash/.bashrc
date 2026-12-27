@@ -22,8 +22,8 @@ alias npm="corepack npm"
 alias npx="corepack npx"
 
 # General env variables
-export EDITOR='vim'
-export VISUAL='vim'
+export EDITOR='nvim'
+export VISUAL='nvim'
 export HISTCONTROL='ignoredups'
 export HISTSIZE=5000
 export HISTFILESIZE=5000
@@ -55,6 +55,8 @@ export PYENV_ROOT="$HOME/.pyenv"
 
 [[ -x "$(command -v fzf)" ]] && eval "$(fzf --bash)"
 
+[[ -x "$(command -v direnv)" ]] && eval "$(direnv hook bash)"
+
 # bind control-f to tmux-sessionizer if tmux-sessionizer exists
 [[ -x "$(command -v tmux-sessionizer)" ]] && bind -x '"\C-f": tmux-sessionizer'
 
@@ -68,7 +70,7 @@ _prompt_command() {
         [[ -n $SSH_CLIENT ]] && ssh='[ssh] '
         printf "\033]0;%s%s@%s:%s\007" "$ssh" "$user" "$host" "$pwd"
 }
-PROMPT_COMMAND=_prompt_command
+PROMPT_COMMAND="$PROMPT_COMMAND; _prompt_command"
 PROMPT_DIRTRIM=6
 
 make_prompt() {
@@ -96,3 +98,6 @@ make_prompt() {
 }
 
 make_prompt
+
+# Pi
+export PATH="/home/aletru/.pi/agent/bin:$PATH"
