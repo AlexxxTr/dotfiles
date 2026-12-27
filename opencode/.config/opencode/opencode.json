@@ -1,14 +1,30 @@
 {
   "plugins": [
-    "/home/aletru/.config/opencode/plugins/billion-context"
+    "superpowers@git+https://github.com/obra/superpowers.git"
   ],
-  "compaction": {
-    "auto": false
-  },
-  "providers": {
-    "claude-agent": {
-      "settings": {
-        "baseURL": "http://127.0.0.1:18787/bili/https://api.anthropic.com"
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:GITHUB_TOKEN}"
+        }
+      },
+      "aws-documentation": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "awslabs.aws-documentation-mcp-server@latest"
+        ],
+        "environment": {
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        }
       }
     }
   }

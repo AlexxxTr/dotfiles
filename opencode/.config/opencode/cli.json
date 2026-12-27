@@ -3,5 +3,8 @@
   "tabs": {
     "indicators": "status",
     "mode": "off"
+  },
+  "session": {
+    "sidebar": "hide"
   }
 }
