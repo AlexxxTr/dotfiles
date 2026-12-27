@@ -1,0 +1,7 @@
+opencode/.config/opencode/service.json
+pi/.pi/agent/install
+pi/.pi/agent/bin
+pi/.pi/agent/auth.json
+pi/.pi/agent/models-store.json
+.chunkhound/
+pi/.chunkhound/
