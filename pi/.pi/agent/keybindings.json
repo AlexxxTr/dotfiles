@@ -1,0 +1,15 @@
+{
+  "$schema": "https://pi.dev/schemas/keybindings.schema.json",
+  "tui.editor.cursorWordLeft": ["ctrl+left"],
+  "tui.editor.cursorWordRight": ["ctrl+right"],
+  "tui.editor.jumpBackward": ["ctrl+shift+]"],
+  "tui.editor.deleteWordBackward": ["ctrl+w", "ctrl+backspace"],
+  "tui.editor.deleteWordForward": ["ctrl+delete"],
+  "tui.editor.yankPop": ["ctrl+shift+y"],
+  "app.message.followUp": ["ctrl+q"],
+  "app.message.dequeue": ["ctrl+shift+q"],
+  "app.tree.foldOrUp": ["ctrl+left"],
+  "app.tree.unfoldOrDown": ["ctrl+right"],
+  "app.models.reorderUp": ["shift+up"],
+  "app.models.reorderDown": ["shift+down"]
+}
