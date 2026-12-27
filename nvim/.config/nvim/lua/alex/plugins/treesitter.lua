@@ -1,23 +1,12 @@
-return {
-    "nvim-treesitter/nvim-treesitter",
-    branch = "main",
-    build = ":TSUpdate",
-    opts = {
-            ensure_installed = {
-                "vimdoc",
-                "javascript",
-                "typescript",
-                "c",
-                "lua",
-                "rust"
-            },
+local parsers = { "vimdoc", "javascript", "typescript", "c", "lua", "rust" }
 
-            sync_install = true,
-            auto_isntall = true,
+-- Compiling parsers needs the tree-sitter CLI (pacman -S tree-sitter-cli)
+if vim.fn.executable("tree-sitter") == 1 then
+	require("nvim-treesitter").install(parsers)
+end
 
-            hightlight = {
-                enable = true,
-                additional_vim_regex_highlighting = false,
-            }
-    },
-}
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(ev)
+		pcall(vim.treesitter.start, ev.buf)
+	end,
+})

@@ -1,11 +1,8 @@
-return {
-  "folke/zen-mode.nvim",
-  opts = {
-    -- your configuration comes here
-    -- or leave it empty to use the default settings
-    -- refer to the configuration section below
-  },
-  keys = {
-    { "<leader>zz", "<CMD>ZenMode<CR>", desc = "Toggle Zen Mode" },
-  },
-}
+local defer = require("alex.defer")
+
+local load = defer.loader({ "zen-mode.nvim" }, function()
+	require("zen-mode").setup({})
+end)
+
+defer.cmd({ "ZenMode" }, load)
+defer.key("n", "<leader>zz", "ZenMode", load, { desc = "Toggle Zen Mode" })

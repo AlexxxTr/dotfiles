@@ -1,8 +1,7 @@
-return {
-	"lewis6991/gitsigns.nvim",
-	event = { "BufWinEnter" },
-	cmd = "Gitsigns",
-	opts = {
+local defer = require("alex.defer")
+
+local load = defer.loader({ "gitsigns.nvim" }, function()
+	require("gitsigns").setup({
 		on_attach = function(bufnr)
 			local gitsigns = require("gitsigns")
 
@@ -49,7 +48,7 @@ return {
 			map("n", "<leader>hb", function()
 				gitsigns.blame_line({ full = true })
 			end)
-            map("n", "<leader>hB", gitsigns.blame)
+			map("n", "<leader>hB", gitsigns.blame)
 
 			map("n", "<leader>hd", gitsigns.diffthis)
 
@@ -69,5 +68,8 @@ return {
 			-- Text object
 			map({ "o", "x" }, "ih", gitsigns.select_hunk)
 		end,
-	},
-}
+	})
+end)
+
+defer.on({ "BufReadPost", "BufNewFile" }, load)
+defer.cmd({ "Gitsigns" }, load)

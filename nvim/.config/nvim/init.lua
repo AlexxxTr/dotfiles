@@ -1,1 +1,3 @@
-require('alex')
+vim.loader.enable()
+
+require("alex")

@@ -1,12 +1,11 @@
-return {
-	"ibhagwan/fzf-lua",
-	-- optional for icon support
-	dependencies = { "nvim-tree/nvim-web-devicons" },
-	command = "FzfLua",
-	opts = {
+local defer = require("alex.defer")
+
+local orig_select = vim.ui.select
+local load = defer.loader({ "fzf-lua" }, function()
+	require("fzf-lua").setup({
 		files = {
 			previewer = "bat",
-            cwd_prompt = false,
+			cwd_prompt = false,
 		},
 		keymap = {
 			fzf = {
@@ -45,41 +44,51 @@ return {
 				},
 			})
 		end,
-	},
-	keys = {
-		{ "<c-j>", "<c-j>", ft = "fzf", mode = "t", nowait = true },
-		{ "<c-k>", "<c-k>", ft = "fzf", mode = "t", nowait = true },
-		{
-			"<leader>,",
-			"<cmd>FzfLua buffers sort_mru=true sort_lastused=true<cr>",
-			desc = "Switch Buffer",
-		},
-		{ "<leader>:", "<cmd>FzfLua command_history<cr>", desc = "Command History" },
-		-- find
-		{ "<leader>ff", "<cmd>FzfLua files<cr>", desc = "Find Files" },
-		{ "<leader>fb", "<cmd>FzfLua buffers sort_mru=true sort_lastused=true<cr>", desc = "Buffers" },
-		{ "<leader>fg", "<cmd>FzfLua git_files<cr>", desc = "Find Files (git-files)" },
-		{ "<leader>fr", "<cmd>FzfLua oldfiles<cr>", desc = "Recent" },
-		{ "<leader>fs", "<cmd>FzfLua lsp_document_symbols<cr>", desc = "File symbols" },
-		{ "<leader>gc", "<cmd>FzfLua git_commits<cr>", desc = "Git Commits" },
-		{ "<leader>gcf", "<cmd>FzfLua git_bcommits<cr>", desc = "Git Commits" },
-		-- search
-		{ '<leader>s"', "<cmd>FzfLua registers<cr>", desc = "Registers" },
-		{ "<leader>sg", "<cmd>FzfLua live_grep<cr>", desc = "Live Grep" },
-		{ "<leader>sa", "<cmd>FzfLua autocmds<cr>", desc = "Auto Commands" },
-		{ "<leader>sb", "<cmd>FzfLua grep_curbuf<cr>", desc = "Buffer" },
-		{ "<leader>sc", "<cmd>FzfLua command_history<cr>", desc = "Command History" },
-		{ "<leader>sC", "<cmd>FzfLua commands<cr>", desc = "Commands" },
-		{ "<leader>sd", "<cmd>FzfLua diagnostics_document<cr>", desc = "Document Diagnostics" },
-		{ "<leader>sD", "<cmd>FzfLua diagnostics_workspace<cr>", desc = "Workspace Diagnostics" },
-		{ "<leader>sh", "<cmd>FzfLua help_tags<cr>", desc = "Help Pages" },
-		{ "<leader>sH", "<cmd>FzfLua highlights<cr>", desc = "Search Highlight Groups" },
-		{ "<leader>sj", "<cmd>FzfLua jumps<cr>", desc = "Jumplist" },
-		{ "<leader>sk", "<cmd>FzfLua keymaps<cr>", desc = "Key Maps" },
-		{ "<leader>sl", "<cmd>FzfLua loclist<cr>", desc = "Location List" },
-		{ "<leader>sM", "<cmd>FzfLua man_pages<cr>", desc = "Man Pages" },
-		{ "<leader>sm", "<cmd>FzfLua marks<cr>", desc = "Jump to Mark" },
-		{ "<leader>sR", "<cmd>FzfLua resume<cr>", desc = "Resume" },
-		{ "<leader>sq", "<cmd>FzfLua quickfix<cr>", desc = "Quickfix List" },
-	},
-}
+	})
+end)
+
+-- route vim.ui.select (code actions etc.) through fzf-lua, loading it on first use
+vim.ui.select = function(...)
+	vim.ui.select = orig_select
+	load()
+	return vim.ui.select(...)
+end
+
+defer.cmd({ "FzfLua" }, load)
+
+-- keep <c-j>/<c-k> inside the fzf terminal (they are mapped globally by harpoon)
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "fzf",
+	callback = function(ev)
+		vim.keymap.set("t", "<c-j>", "<c-j>", { buffer = ev.buf, nowait = true })
+		vim.keymap.set("t", "<c-k>", "<c-k>", { buffer = ev.buf, nowait = true })
+	end,
+})
+
+defer.key("n", "<leader>:", "FzfLua command_history", load, { desc = "Command History" })
+defer.key("n", "<leader>ff", "FzfLua files", load, { desc = "Find Files" })
+defer.key("n", "<leader>fb", "FzfLua buffers sort_mru=true sort_lastused=true", load, { desc = "Buffers" })
+defer.key("n", "<leader>fg", "FzfLua git_files", load, { desc = "Find Files (git-files)" })
+defer.key("n", "<leader>fr", "FzfLua oldfiles", load, { desc = "Recent" })
+defer.key("n", "<leader>fs", "FzfLua lsp_document_symbols", load, { desc = "File symbols" })
+defer.key("n", "<leader>gc", "FzfLua git_commits", load, { desc = "Git Commits" })
+defer.key("n", "<leader>gcf", "FzfLua git_bcommits", load, { desc = "Git Commits" })
+defer.key("n", '<leader>s"', "FzfLua registers", load, { desc = "Registers" })
+defer.key("n", "<leader>sg", "FzfLua live_grep", load, { desc = "Live Grep" })
+defer.key("n", "<leader>sa", "FzfLua autocmds", load, { desc = "Auto Commands" })
+defer.key("n", "<leader>sb", "FzfLua grep_curbuf", load, { desc = "Buffer" })
+defer.key("n", "<leader>sc", "FzfLua command_history", load, { desc = "Command History" })
+defer.key("n", "<leader>sC", "FzfLua commands", load, { desc = "Commands" })
+defer.key("n", "<leader>sd", "FzfLua diagnostics_document", load, { desc = "Document Diagnostics" })
+defer.key("n", "<leader>sD", "FzfLua diagnostics_workspace", load, { desc = "Workspace Diagnostics" })
+defer.key("n", "<leader>sh", "FzfLua help_tags", load, { desc = "Help Pages" })
+defer.key("n", "<leader>sH", "FzfLua highlights", load, { desc = "Search Highlight Groups" })
+defer.key("n", "<leader>sj", "FzfLua jumps", load, { desc = "Jumplist" })
+defer.key("n", "<leader>sk", "FzfLua keymaps", load, { desc = "Key Maps" })
+defer.key("n", "<leader>sl", "FzfLua loclist", load, { desc = "Location List" })
+defer.key("n", "<leader>sM", "FzfLua man_pages", load, { desc = "Man Pages" })
+defer.key("n", "<leader>sm", "FzfLua marks", load, { desc = "Jump to Mark" })
+defer.key("n", "<leader>sR", "FzfLua resume", load, { desc = "Resume" })
+defer.key("n", "<leader>sq", "FzfLua quickfix", load, { desc = "Quickfix List" })
+
+return load

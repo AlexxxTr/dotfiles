@@ -1,31 +1,23 @@
-return {
-	"theprimeagen/harpoon",
-	branch = "harpoon2",
-	lazy = true,
-	keys = { "<C-e>", "<leader>a", "<C-h>", "<C-j>", "<C-k>", "<C-l>" },
-	config = function()
-		local harpoon = require("harpoon")
-		harpoon:setup({})
+local defer = require("alex.defer")
 
-		vim.keymap.set("n", "<C-e>", function()
-			harpoon.ui:toggle_quick_menu(harpoon:list())
-		end, { desc = "Open harpoon window" })
+local load = defer.loader({ "harpoon" }, function()
+	require("harpoon"):setup({})
+end)
 
-		vim.keymap.set("n", "<leader>a", function()
-			harpoon:list():add()
-		end)
+local function key(lhs, fn, opts)
+	defer.key("n", lhs, function()
+		fn(require("harpoon"))
+	end, load, opts)
+end
 
-		vim.keymap.set("n", "<C-h>", function()
-			harpoon:list():select(1)
-		end)
-		vim.keymap.set("n", "<C-j>", function()
-			harpoon:list():select(2)
-		end)
-		vim.keymap.set("n", "<C-k>", function()
-			harpoon:list():select(3)
-		end)
-		vim.keymap.set("n", "<C-l>", function()
-			harpoon:list():select(4)
-		end)
-	end,
-}
+key("<C-e>", function(h)
+	h.ui:toggle_quick_menu(h:list())
+end, { desc = "Open harpoon window" })
+key("<leader>a", function(h)
+	h:list():add()
+end)
+for i, lhs in ipairs({ "<C-h>", "<C-j>", "<C-k>", "<C-l>" }) do
+	key(lhs, function(h)
+		h:list():select(i)
+	end)
+end
