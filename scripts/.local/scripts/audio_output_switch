@@ -1,3 +1,15 @@
 #!/usr/bin/env bash
+# Pick the default audio output in rofi (friendly names, current one highlighted).
 
-pactl set-default-sink "$(pactl list short sinks | awk '{print $2}' | dmenu -i -l 5 -p "Audio output:")" && notify-send "Audio switched!" || exit 0
+sinks=$(pactl -f json list sinks)
+current=$(pactl get-default-sink)
+active=$(jq -r --arg c "$current" 'map(.name) | index($c) // empty' <<<"$sinks")
+
+idx=$(jq -r '.[].description' <<<"$sinks" |
+    rofi -dmenu -i -format i -p "󰓃 " -mesg "Audio output" ${active:+-a "$active"} -selected-row "${active:-0}") || exit 0
+
+pactl set-default-sink "$(jq -r ".[$idx].name" <<<"$sinks")"
+
+# Small confirmation card (replaces any previous one).
+notify-send -a audio -u low -t 2000 -h string:x-dunst-stack-tag:audio \
+    "󰓃  Audio output" "$(jq -r ".[$idx].description" <<<"$sinks")"

@@ -1,0 +1,70 @@
+/* Centered launcher matching dunst/Hyprland: dark base, cyan accent. */
+* {
+    bg:      #11131cf5;
+    bg-alt:  #1a1d2b;
+    fg:      #e0e6ff;
+    fg-dim:  #a9b1d6;
+    accent:  #33ccff;
+    accent2: #00ff99;
+    urgent:  #ff5370;
+
+    font: "JetBrainsMono Nerd Font 11";
+    background-color: transparent;
+    text-color: @fg;
+    spacing: 0;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 600px;
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+mainbox {
+    spacing: 10px;
+    children: [ message, inputbar, listview ];
+}
+
+inputbar {
+    padding: 10px 12px;
+    spacing: 10px;
+    background-color: @bg-alt;
+    border-radius: 8px;
+    children: [ prompt, entry ];
+}
+
+prompt { text-color: @accent; }
+entry  { placeholder: "Search…"; placeholder-color: @fg-dim; cursor: text; }
+
+/* -mesg text acts as a title above the search box */
+message { padding: 0 4px; }
+textbox { text-color: @accent; font: "JetBrainsMono Nerd Font Bold 12"; }
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: false;
+    dynamic: true;
+    scrollbar: false;
+    spacing: 4px;
+}
+
+element {
+    padding: 8px 12px;
+    spacing: 12px;
+    border-radius: 8px;
+}
+element normal.normal, element alternate.normal { text-color: @fg; }
+element normal.active, element alternate.active { text-color: @accent2; }
+element normal.urgent, element alternate.urgent { text-color: @urgent; }
+element selected.normal { background-color: @accent; text-color: #11131c; }
+element selected.active { background-color: @accent2; text-color: #11131c; }
+element selected.urgent { background-color: @urgent; text-color: #11131c; }
+
+element-icon { size: 24px; text-color: inherit; }
+element-text { text-color: inherit; vertical-align: 0.5; }

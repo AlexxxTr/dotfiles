@@ -6,7 +6,7 @@ M.mainMod = "ALT"
 -- Set programs that you use
 M.terminal    = "ghostty"
 M.fileManager = "yazi"
-M.menu        = "dmenu_run"
+M.menu        = "rofi -show drun"
 M.browser     = "google-chrome-stable"
 
 -- When the workspace has a fullscreen/maximized window, cycle through its windows

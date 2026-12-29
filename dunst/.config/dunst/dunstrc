@@ -82,9 +82,15 @@
     highlight = "#ff5370"
     timeout = 0
 
-# Volume OSD from ~/.local/scripts/volume
-[volume]
+# OSD cards from ~/.local/scripts/{volume,audio_output_switch}
+[osd_volume]
     appname = volume
+    frame_color = "#33ccff"
+    highlight = "#33ccff"
+    history_ignore = yes
+
+[osd_audio]
+    appname = audio
     frame_color = "#33ccff"
     highlight = "#33ccff"
     history_ignore = yes
