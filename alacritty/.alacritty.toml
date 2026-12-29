@@ -1,8 +1,3 @@
-[general]
-import = [
-    "~/.cache/wal/colors-alacritty.toml"
-]
-
 [env]
 TERM = "xterm-256color"
 
