@@ -46,3 +46,13 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- Terminal file chooser (yazi via xdg-desktop-portal-termfilechooser)
+hl.window_rule({
+    name  = "float-file-chooser",
+    match = { title = "^file_chooser$" },
+
+    float  = true,
+    size   = "monitor_w*0.6 monitor_h*0.6",
+    center = true,
+})
