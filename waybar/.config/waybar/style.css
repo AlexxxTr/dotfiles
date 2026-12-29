@@ -1,100 +1,90 @@
+/* Palette shared with dunst/rofi/hyprland:
+   base #11131c, cyan #33ccff, green #00ff99, red #ff5370 */
+@define-color base  rgba(17, 19, 28, 0.88);
+@define-color fg    #c8d3f5;
+@define-color dim   #6c7086;
+@define-color cyan  #33ccff;
+@define-color green #00ff99;
+@define-color red   #ff5370;
+
 * {
     border: none;
     border-radius: 0;
-    font-family: "Ubuntu Nerd Font";
+    font-family: "JetBrainsMono Nerd Font";
     font-size: 13px;
     min-height: 0;
 }
 
 window#waybar {
     background: transparent;
-    color: white;
+    color: @fg;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    margin: 2px 1px;
+    color: @dim;
+    background: transparent;
+    border-radius: 6px;
+}
+
+#workspaces button:hover {
+    color: @fg;
+    background: rgba(51, 204, 255, 0.15);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.active {
+    color: #11131c;
+    background: @cyan;
+}
+
+#workspaces button.urgent {
+    color: #11131c;
+    background: @red;
 }
 
 #window {
-    font-weight: bold;
-    font-family: "Ubuntu";
-}
-/*
-#workspaces {
-    padding: 0 5px;
-}
-*/
-
-#workspaces button {
-    padding: 0 5px;
-    background: transparent;
-    color: white;
-    border-top: 2px solid transparent;
+    color: @fg;
+    padding: 0 6px;
 }
 
-#workspaces button.focused {
-    color: #c9545d;
-    border-top: 2px solid #c9545d;
-}
-
-#mode {
-    background: #64727D;
-    border-bottom: 3px solid white;
-}
-
-#clock, #battery, #cpu, #memory, #network, #pulseaudio, #custom-spotify, #tray, #mode {
-    padding: 0 3px;
-    margin: 0 2px;
+#pulseaudio, #network, #cpu, #memory, #battery, #tray, #clock, #custom-spotify {
+    padding: 0 8px;
 }
 
 #clock {
+    color: @cyan;
     font-weight: bold;
 }
 
-#battery {
+#custom-spotify {
+    color: @green;
 }
 
-#battery icon {
-    color: red;
+#pulseaudio.muted,
+#network.disconnected {
+    color: @dim;
 }
 
 #battery.charging {
-}
-
-@keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: black;
-    }
+    color: @green;
 }
 
 #battery.warning:not(.charging) {
-    color: white;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+    color: @red;
 }
 
-#cpu {
+@keyframes blink {
+    to { color: @fg; }
 }
 
-#memory {
+#battery.critical:not(.charging) {
+    color: @red;
+    animation: blink 0.5s linear infinite alternate;
 }
 
-#network {
-}
-
-#network.disconnected {
-    background: #f53c3c;
-}
-
-#pulseaudio {
-}
-
-#pulseaudio.muted {
-}
-
-#custom-spotify {
-    color: rgb(102, 220, 105);
-}
-
-#tray {
+#tray > .needs-attention {
+    color: @red;
 }

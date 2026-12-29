@@ -9,7 +9,7 @@
     ### Geometry ###
     origin = top-center
     # Clear the 24px Waybar plus a small gap.
-    offset = (0, 36)
+    offset = (0, 43)
     width = (280, 420)
     height = (0, 300)
     notification_limit = 4
