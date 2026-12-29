@@ -1,0 +1,29 @@
+#!/usr/bin/env sh
+# Change the default sink volume and show a dunst card with a progress bar.
+# Usage: volume up|down|mute
+sink=@DEFAULT_AUDIO_SINK@
+case "$1" in
+    up)   wpctl set-volume -l 1 "$sink" 5%+ ;;
+    down) wpctl set-volume "$sink" 5%- ;;
+    mute) wpctl set-mute "$sink" toggle ;;
+esac
+
+# "Volume: 0.60" or "Volume: 0.60 [MUTED]"
+out=$(wpctl get-volume "$sink")
+vol=$(echo "$out" | awk '{printf "%d", $2 * 100 + 0.5}')
+
+if echo "$out" | grep -q MUTED; then
+    title="󰝟  Muted"
+elif [ "$vol" -ge 66 ]; then
+    title="󰕾  Volume ${vol}%"
+elif [ "$vol" -ge 33 ]; then
+    title="󰖀  Volume ${vol}%"
+else
+    title="󰕿  Volume ${vol}%"
+fi
+
+# Same stack tag => dunst replaces the card instead of stacking new ones.
+notify-send -a volume -u low -t 1500 \
+    -h string:x-dunst-stack-tag:volume \
+    -h "int:value:$vol" \
+    "$title"
