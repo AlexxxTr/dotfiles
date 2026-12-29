@@ -23,9 +23,9 @@ hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("hex dictation toggle"))
 
 -- Move focus; on a fullscreen workspace H/L cycle through its windows instead
 hl.bind(mainMod .. " + H", u.cycle_or_focus(-1, "left"))
-hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + L", u.cycle_or_focus(1, "down"))
+hl.bind(mainMod .. " + L", u.cycle_or_focus(1, "right"))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
