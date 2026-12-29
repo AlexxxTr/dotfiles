@@ -1,20 +1,33 @@
 #!/bin/bash
+# wallpapermenu        -> pick a wallpaper from ~/wallpapers in rofi
+# wallpapermenu <img>  -> set it directly
+# Applies it via setwall (remembered across logins).
 
 FOLDER=~/wallpapers
-SCRIPT=pywal16
+THUMBS=~/.cache/wallpaper-thumbs
+SETWALL="$(dirname "$(realpath "$0")")/setwall"   # Hyprland exec PATH lacks ~/.local/scripts
 
-menu () {
-    CHOICE=$(nsxiv -otb $FOLDER/*)
-
-    case $CHOICE in 
-        *.*) wal -i "$CHOICE" -o $SCRIPT ;;
-        *) exit 0 ;;
-    esac
+entries () {
+    for img in "$FOLDER"/*.{jpg,jpeg,png,webp}; do
+        [ -f "$img" ] || continue
+        name=$(basename "$img")
+        thumb="$THUMBS/$name.png"
+        [ "$thumb" -nt "$img" ] || magick "$img" -thumbnail 320x320^ -gravity center -extent 320x320 "$thumb" 2>/dev/null || thumb=$img
+        printf '%s\0icon\x1f%s\n' "$name" "$thumb"
+    done
 }
 
-case "$#" in
-    0) menu ;;
-    1) wall -i "$1" -o $SCRIPT --theme gruvbox ;;
-    2) wall -i "$1" --theme "$2" -o $SCRIPT ;;
-    *) exit 0 ;;
-esac
+menu () {
+    mkdir -p "$THUMBS"
+    current=$(basename "$(readlink ~/.cache/wallpaper)")
+    sel=$(entries | cut -d '' -f1 | grep -nxF "$current" | cut -d: -f1)
+    n=$(entries | wc -l); rows=$(( (n + 2) / 3 )); (( rows > 3 )) && rows=3
+    choice=$(entries | rofi -theme-str "listview { lines: ${rows:-1}; }" -dmenu -i -show-icons -p "󰸉" -theme wallpaper -selected-row $(( ${sel:-1} - 1 )))
+    [ -n "$choice" ] && "$SETWALL" "$FOLDER/$choice"
+}
+
+if [ $# -gt 0 ]; then
+    "$SETWALL" "$1"
+else
+    menu
+fi

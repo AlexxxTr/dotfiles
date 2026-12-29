@@ -1,0 +1,7 @@
+#!/bin/bash
+# setwall <image>: set the wallpaper now and remember it for next login.
+# hyprpaper.conf loads ~/.cache/wallpaper, so we just repoint that link.
+img=$(realpath "${1:?usage: setwall <image>}") || exit 1
+mkdir -p ~/.cache
+ln -sfn "$img" ~/.cache/wallpaper
+hyprctl hyprpaper wallpaper ",$img" >/dev/null

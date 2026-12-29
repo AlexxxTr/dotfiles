@@ -4,7 +4,7 @@
 
 -- See https://wiki.hypr.land/configuring/core/autostart/
 hl.on("hyprland.start", function ()
-   hl.exec_cmd("waybar & hyprpaper")
+   hl.exec_cmd("waybar") -- hyprpaper runs as a systemd user service
    hl.exec_cmd("keepassxc --minimized /home/aletru/Documents/Email.kdbx")
 end)
 
