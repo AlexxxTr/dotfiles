@@ -101,3 +101,4 @@ make_prompt
 
 # Pi
 export PATH="/home/aletru/.pi/agent/bin:$PATH"
+export PATH="/home/aletru/.blood/bin:$PATH"
