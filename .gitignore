@@ -5,3 +5,5 @@ pi/.pi/agent/auth.json
 pi/.pi/agent/models-store.json
 .chunkhound/
 pi/.chunkhound/
+yazi/.config/yazi/flavors/
+yazi/.config/yazi/plugins/
