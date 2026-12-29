@@ -1,6 +1,7 @@
 local defer = require("alex.defer")
 
-local load = defer.loader({ "undotree" })
+local loader = defer.loader({ "nvim.undotree" })
 
-defer.cmd({ "UndotreeToggle", "UndotreeShow", "UndotreeHide", "UndotreeFocus" }, load)
-defer.key("n", "<leader>u", "UndotreeToggle", load)
+defer.key("n", "<leader>u", function()
+	require("undotree").open()
+end, loader)

@@ -40,7 +40,6 @@ vim.pack.add({
 -- Installed, but only loaded on demand (see alex/defer.lua and the plugin files)
 vim.pack.add({
 	gh("stevearc/conform.nvim"),
-	gh("zbirenbaum/copilot.lua"),
 	gh("tpope/vim-dadbod"),
 	gh("kristijanhusak/vim-dadbod-ui"),
 	gh("kristijanhusak/vim-dadbod-completion"),
@@ -51,7 +50,6 @@ vim.pack.add({
 	gh("lewis6991/gitsigns.nvim"),
 	{ src = gh("theprimeagen/harpoon"), version = "harpoon2" },
 	gh("pwntester/octo.nvim"),
-	gh("mbbill/undotree"),
 	gh("folke/zen-mode.nvim"),
 
 	-- lsp / completion
@@ -60,14 +58,12 @@ vim.pack.add({
 	gh("mason-org/mason-lspconfig.nvim"),
 	gh("jay-babu/mason-nvim-dap.nvim"),
 	gh("rafamadriz/friendly-snippets"),
-	gh("giuxtaposition/blink-cmp-copilot"),
 	{ src = gh("saghen/blink.cmp"), version = vim.version.range("1") },
 }, { confirm = false, load = function() end })
 
 for _, name in ipairs({
 	"colors",
 	"conform",
-	"copilot",
 	"dadbod",
 	"debugging",
 	"fzf",

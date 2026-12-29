@@ -22,6 +22,23 @@ local lsp_servers = {
 	"yamlls",
 }
 
+-- Locally installed servers (not managed by Mason)
+vim.filetype.add({ extension = { blood = "blood" } })
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "blood",
+	callback = function()
+		vim.bo.commentstring = "// %s"
+	end,
+})
+
+local custom_servers = {
+	blood = {
+		cmd = { vim.fn.expand("~/.blood/bin/blood"), "lsp" },
+		filetypes = { "blood" },
+		root_markers = { "package.blood", ".git" },
+	},
+}
+
 local function retrieve_server_setup()
 	local basic_server_setup = {}
 
@@ -72,6 +89,10 @@ local function retrieve_server_setup()
 	--     },
 	-- }
 
+	for name, cfg in pairs(custom_servers) do
+		basic_server_setup[name] = cfg
+	end
+
 	return basic_server_setup
 end
 
@@ -80,7 +101,6 @@ local load = defer.loader({
 	"mason-lspconfig.nvim",
 	"nvim-lspconfig",
 	"friendly-snippets",
-	"blink-cmp-copilot",
 	"blink.cmp",
 }, function()
 	require("mason").setup({
@@ -119,18 +139,11 @@ local load = defer.loader({
 			nerd_font_variant = "mono",
 		},
 		sources = {
-			default = { "lsp", "path", "snippets", "buffer", "copilot" },
+			default = { "lsp", "path", "snippets", "buffer" },
 			per_filetype = {
-				sql = { "lsp", "dadbod", "snippets", "buffer", "copilot" },
+				sql = { "lsp", "dadbod", "snippets", "buffer" },
 			},
 			providers = {
-				copilot = {
-					name = "copilot",
-					module = "blink-cmp-copilot",
-					-- kind = "Copilot",
-					score_offset = 100,
-					async = true,
-				},
 				dadbod = {
 					name = "Dadbod",
 					module = "vim_dadbod_completion.blink",
