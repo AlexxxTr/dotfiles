@@ -54,6 +54,21 @@ export PYENV_ROOT="$HOME/.pyenv"
 [[ -x "$(command -v pyenv)" ]] && eval "$(pyenv init -)"
 
 [[ -x "$(command -v fzf)" ]] && eval "$(fzf --bash)"
+export FZF_DEFAULT_OPTS="
+  --color=fg:#cdcdcd
+  --color=bg:#141415
+  --color=hl:#f3be7c
+  --color=fg+:#aeaed1
+  --color=bg+:#252530
+  --color=hl+:#f3be7c
+  --color=border:#606079
+  --color=header:#6e94b2
+  --color=gutter:#141415
+  --color=spinner:#7fa563
+  --color=info:#f3be7c
+  --color=pointer:#aeaed1
+  --color=marker:#d8647e
+  --color=prompt:#bb9dbd"
 
 [[ -x "$(command -v direnv)" ]] && eval "$(direnv hook bash)"
 
