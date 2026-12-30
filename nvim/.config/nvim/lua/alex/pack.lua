@@ -28,11 +28,11 @@ vim.pack.add({
 	gh("nvim-tree/nvim-web-devicons"),
 	gh("nvim-neotest/nvim-nio"),
 
-	gh("folke/tokyonight.nvim"),
+	-- gh("folke/tokyonight.nvim"),
+    gh("vague-theme/vague.nvim"),
 	gh("tpope/vim-abolish"),
 	gh("mfussenegger/nvim-lint"),
 	gh("chentoast/marks.nvim"),
-	gh("stevearc/oil.nvim"),
 	{ src = gh("kylechui/nvim-surround"), version = vim.version.range("*") },
 	{ src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
 }, { confirm = false })
@@ -48,6 +48,7 @@ vim.pack.add({
 	{ src = gh("theprimeagen/harpoon"), version = "harpoon2" },
 	gh("pwntester/octo.nvim"),
 	gh("folke/zen-mode.nvim"),
+	gh("stevearc/oil.nvim"),
 
 	-- lsp / completion
 	gh("neovim/nvim-lspconfig"),
