@@ -1,11 +1,16 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.12.0",
   "defaultProvider": "anthropic",
   "defaultModel": "claude-opus-5-5",
   "warnings": {
     "anthropicExtraUsage": false
   },
-  "compaction": {
-      "enabled": false
-  }
+  "packages": [
+    "npm:@chunkhound/pi-schematic",
+    "git:github.com/obra/superpowers"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@chunkhound/pi-schematic\",\"scope\":\"user\"}": "0.7.1"
+  },
+  "hideThinkingBlock": true
 }

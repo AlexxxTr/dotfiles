@@ -7,3 +7,6 @@ pi/.pi/agent/models-store.json
 pi/.chunkhound/
 yazi/.config/yazi/flavors/
 yazi/.config/yazi/plugins/
+nom/.config/nom/nom.db
+opencode/.config/opencode/opencode.json.bili-last
+git/.config/git/gitk
