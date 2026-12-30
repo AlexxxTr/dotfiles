@@ -40,9 +40,6 @@ vim.pack.add({
 -- Installed, but only loaded on demand (see alex/defer.lua and the plugin files)
 vim.pack.add({
 	gh("stevearc/conform.nvim"),
-	gh("tpope/vim-dadbod"),
-	gh("kristijanhusak/vim-dadbod-ui"),
-	gh("kristijanhusak/vim-dadbod-completion"),
 	gh("mfussenegger/nvim-dap"),
 	gh("rcarriga/nvim-dap-ui"),
 	gh("ibhagwan/fzf-lua"),
@@ -64,7 +61,6 @@ vim.pack.add({
 for _, name in ipairs({
 	"colors",
 	"conform",
-	"dadbod",
 	"debugging",
 	"fzf",
 	"git",
