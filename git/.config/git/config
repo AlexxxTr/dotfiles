@@ -34,5 +34,7 @@
 	navigate = true
 	line-numbers = true
 	side-by-side = true
+	syntax-theme = vague
+	dark = true
 [merge]
 	conflictStyle = zdiff3

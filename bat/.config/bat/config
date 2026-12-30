@@ -1,0 +1,2 @@
+# Vague theme: https://github.com/vague-theme/vague-bat (run `bat cache --build` after changing themes/)
+--theme="vague"
