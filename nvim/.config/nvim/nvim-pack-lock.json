@@ -9,6 +9,10 @@
       "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
     },
+    "diffbandit.nvim": {
+      "rev": "b3fa70215c7f25ba5a950d409837dece6a22c529",
+      "src": "https://github.com/CoreyKaylor/diffbandit.nvim"
+    },
     "friendly-snippets": {
       "rev": "7a1c9f7897a4eb078b157a04c7af81e5869215b1",
       "src": "https://github.com/rafamadriz/friendly-snippets"
@@ -79,10 +83,6 @@
     "nvim-web-devicons": {
       "rev": "567ab1b3bf6c4ee39ed80e3ef0bf2514df0923f3",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
-    },
-    "octo.nvim": {
-      "rev": "4b229445735c394ad9659ab28dc9285a26782356",
-      "src": "https://github.com/pwntester/octo.nvim"
     },
     "oil.nvim": {
       "rev": "4111fbea7a68b1f64527f3e531f78be895b286ee",
